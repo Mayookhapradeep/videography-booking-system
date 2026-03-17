@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Client Dashboard</title>
+
+<style>
+
+body{
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background:linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #f0f0f0 100%);
+margin:0;
+min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:#1a1a1a;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 25px;
+box-shadow:0 4px 15px rgba(0, 0, 0, 0.25);
+border-bottom:3px solid #000;
+}
+
+.navbar h3 {
+	margin:0;
+	font-size:22px;
+	font-weight:700;
+	letter-spacing:0.5px;
+	text-transform:uppercase;
+}
+
+.navbar button{
+margin-left:12px;
+background:rgba(255,255,255,0.15);
+border:2px solid rgba(255,255,255,0.5);
+padding:10px 18px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+font-weight:600;
+font-size:14px;
+transition:all 0.3s ease;
+text-transform:uppercase;
+letter-spacing:0.3px;
+}
+
+.navbar button:hover{
+background:#ffffff;
+color:#1a1a1a;
+border-color:#ffffff;
+transform:translateY(-2px);
+box-shadow:0 4px 12px rgba(255,255,255,0.3);
+}
+
+header{
+background:#000000;
+color:white;
+padding:35px 20px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0, 0, 0, 0.3);
+border-bottom:2px solid #333;
+}
+
+header h2 {
+	margin:0;
+	font-size:32px;
+	font-weight:700;
+	letter-spacing:0.5px;
+}
+
+.search-bar{
+display:flex;
+justify-content:center;
+gap:15px;
+padding:30px 20px;
+flex-wrap:wrap;
+background:linear-gradient(135deg, #f0f0f0 0%, #ffffff 100%);
+margin:20px;
+border-radius:12px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+border:1px solid #e0e0e0;
+}
+
+.search-bar input, .search-bar select{
+padding:12px 16px;
+border-radius:8px;
+border:2px solid #d0d0d0;
+font-size:14px;
+font-family:'Segoe UI', Arial, sans-serif;
+background:white;
+color:#333;
+transition:all 0.3s ease;
+min-width:150px;
+}
+
+.search-bar input:focus, .search-bar select:focus {
+	outline:none;
+	border-color:#333;
+	box-shadow:0 0 0 3px rgba(0, 0, 0, 0.1);
+	background:#fafafa;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+gap:25px;
+padding:30px 20px;
+justify-content:center;
+}
+
+.card{
+background:white;
+width:280px;
+padding:20px;
+border-radius:12px;
+box-shadow:0 4px 20px rgba(0, 0, 0, 0.12);
+text-align:center;
+transition:all 0.3s ease;
+border:2px solid #e0e0e0;
+position:relative;
+overflow:hidden;
+}
+
+.card::before {
+	content:'';
+	position:absolute;
+	top:0;
+	left:0;
+	right:0;
+	height:4px;
+	background:linear-gradient(90deg, #000 0%, #333 50%, #666 100%);
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 8px 30px rgba(0, 0, 0, 0.2);
+border-color:#333;
+}
+
+.card h3 {
+	margin:15px 0 10px 0;
+	color:#000;
+	font-size:18px;
+	font-weight:600;
+}
+
+.card p {
+	margin:8px 0;
+	color:#555;
+	font-size:13px;
+	line-height:1.5;
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+button{
+background:#1a1a1a;
+color:white;
+border:2px solid #333;
+padding:12px 24px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+font-size:14px;
+transition:all 0.3s ease;
+text-transform:uppercase;
+letter-spacing:0.4px;
+box-shadow:0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+button:hover{
+background:#000;
+border-color:#000;
+transform:translateY(-2px);
+box-shadow:0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+button:active {
+	transform:translateY(0);
+}
+
+/* BOOKING POPUP */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+z-index:999;
+padding:20px;
+animation:fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+	from { opacity:0; }
+	to { opacity:1; }
+}
+
+.modal-content{
+background:white;
+padding:35px;
+border-radius:14px;
+text-align:center;
+width:100%;
+max-width:700px;
+max-height:90vh;
+overflow-y:auto;
+box-shadow:0 20px 60px rgba(0, 0, 0, 0.3);
+animation:slideUp 0.3s ease;
+border:2px solid #333;
+}
+
+@keyframes slideUp {
+	from {
+		transform:translateY(30px);
+		opacity:0;
+	}
+	to {
+		transform:translateY(0);
+		opacity:1;
+	}
+}
+
+.modal-content h3 {
+	margin:0 0 25px 0;
+	font-size:26px;
+	font-weight:700;
+	color:#000;
+	border-bottom:3px solid #000;
+	padding-bottom:15px;
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:28px;
+font-weight:bold;
+color:#333;
+transition:all 0.3s ease;
+}
+
+.close:hover {
+	color:#000;
+	transform:rotate(90deg);
+}
+
+/* Availability Calendar Styles */
+.calendar-info {
+  background: #f0f0f0;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 600;
+  border-left: 4px solid #000;
+  border-right: 4px solid #000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.availability-summary {
+  background: #f8f8f8;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  text-align: center;
+  border: 2px solid #333;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.availability-summary p {
+  margin: 8px 0;
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.availability-summary .count {
+  font-weight: bold;
+  font-size: 20px;
+  color: #000;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.calendar-header button {
+  background: #1a1a1a;
+  padding: 10px 16px;
+  font-size: 13px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.calendar-header button:hover {
+  background: #000;
+  border-color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.calendar-header h4 {
+  margin: 0;
+  flex: 1;
+  text-align: center;
+  color: #333;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#clientAvailabilityCalendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 15px;
+  background: white;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.calendar-weekday {
+  font-weight: 800;
+  text-align: center;
+  padding: 12px 5px;
+  background: #333;
+  color: white;
+  border-radius: 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calendar-date {
+  padding: 11px 5px;
+  border: 2px solid #d0d0d0;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  background: white;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #333;
+}
+
+.calendar-date:hover {
+  border-color: #000;
+  background: #f5f5f5;
+}
+
+.calendar-date.other-month {
+  color: #bbb;
+  background: #fafafa;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.calendar-date.available {
+  background: #000;
+  color: white;
+  border-color: #000;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.calendar-date.available:hover {
+  background: #222;
+  border-color: #222;
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.calendar-date.available.selected {
+  background: #000;
+  color: white;
+  border-color: #000;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.calendar-date.unavailable {
+  background: #e8e8e8;
+  color: #999;
+  border-color: #d0d0d0;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.calendar-date.today {
+  border: 2px solid #666;
+}
+
+.calendar-date.today.available {
+  background: #000;
+  color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h3>Videography Booking</h3>
+
+<div>
+<button onclick="showHome()">Home</button>
+<button onclick="openProfile()">My Profile</button>
+<button onclick="openBookings()">My Bookings</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+</div>
+
+<header>
+<h2>Find Your Videographer</h2>
+</header>
+
+<div class="search-bar">
+
+<input type="text" id="locationSearch" placeholder="Search by Location">
+
+<select id="eventFilter">
+<option value="">All Events</option>
+<option value="Wedding">💒 Wedding</option>
+<option value="Birthday">🎂 Birthday</option>
+<option value="Corporate">🏢 Corporate Event</option>
+<option value="Anniversary">💝 Anniversary</option>
+<option value="Engagement">💍 Engagement</option>
+<option value="Other">✨ Other</option>
+</select>
+
+<select id="priceSort">
+<option value="">Sort by Price</option>
+<option value="low">Low → High</option>
+<option value="high">High → Low</option>
+</select>
+
+<select id="ratingFilter">
+<option value="">All Ratings</option>
+<option value="4">4+ Stars</option>
+<option value="3">3+ Stars</option>
+<option value="2">2+ Stars</option>
+<option value="1">1+ Stars</option>
+</select>
+
+<button onclick="searchVideographers()">Search</button>
+
+</div>
+
+<div class="container" id="videographers"></div>
+
+<!-- BOOKING POPUP -->
+
+<div class="modal" id="bookingModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">✖</span>
+
+<h3>Book Videographer</h3>
+
+<div class="calendar-info">
+  ✨ Click on available dates (green) to book. Only available dates are shown.
+</div>
+
+<div class="availability-summary">
+  <p>📌 Available Dates: <span class="count" id="clientAvailableCount">0</span></p>
+  <p id="clientMonthYearDisplay" style="color: #666; font-size: 14px; margin: 10px 0 0 0;"></p>
+</div>
+
+<div class="calendar-header">
+  <button type="button" onclick="clientPreviousMonth()">← Previous</button>
+  <h4 id="clientCalendarMonthYear"></h4>
+  <button type="button" onclick="clientNextMonth()">Next →</button>
+</div>
+
+<div id="clientAvailabilityCalendar"></div>
+
+<input type="date" id="bookingDate" style="display: none;" min="" required>
+
+<input type="text" id="bookingEvent" placeholder="Event Type" required><br><br>
+
+<button id="confirmBtn" onclick="confirmBooking()">Confirm Booking</button>
+
+<p id="bookingStatus" style="color:red; margin-top:10px; display:none;"></p>
+
+</div>
+
+</div>
+
+<style>
+.calendar-day {
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.calendar-day.other-month {
+  color: #999;
+  background: #fafafa;
+  cursor: not-allowed;
+}
+
+.calendar-day.available {
+  background: #c8e6c9;
+  color: #1b5e20;
+  cursor: pointer;
+  border-color: #4caf50;
+  font-weight: 600;
+}
+
+.calendar-day.available:hover {
+  background: #81c784;
+  color: white;
+  border-color: #2e7d32;
+  transform: scale(1.05);
+}
+
+.calendar-day.available.selected {
+  background: #2e7d32;
+  color: white;
+  border-color: #1b5e20;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(46, 125, 50, 0.4);
+}
+
+.calendar-day.unavailable {
+  background: #e0e0e0;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.7;
+  border-color: #bdbdbd;
+}
+
+.calendar-day.today {
+  border: 2px solid #007bff;
+  font-weight: bold;
+}
+
+.calendar-day.today.available {
+  background: #4caf50;
+  color: white;
+}
+</style>
+
+<script>
+
+let videographers=[];
+let selectedVideographer=null;
+let availableDates = [];
+let currentCalendarDate = new Date();
+let selectedDate = null;
+
+/* LOAD VIDEOGRAPHERS */
+
+fetch("/videographers")
+.then(res=>res.json())
+.then(data=>{
+videographers=data;
+displayVideographers(data);
+});
+
+/* DISPLAY VIDEOGRAPHERS */
+
+function displayVideographers(list){
+
+let html="";
+
+list.forEach(v=>{
+
+html+=`
+
+<div class="card">
+
+<img src="${v.photo || ''}" style="display:${v.photo ? 'block':'none'}; width:100%; height:200px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+
+<h3>${v.name || "Unknown"}</h3>
+
+<p style="font-size:14px; margin:5px 0; color:#666;">🎥 Event: ${v.event_type || 'Not specified'}</p>
+
+<p style="font-size:14px; margin:5px 0; color:#666;">
+  💰 Price: ₹${v.price || '0'} ${v.rate_type ? `(${v.rate_type})` : ''}
+</p>
+
+<p style="font-size:14px; margin:5px 0;">⭐ ${v.avg_rating ? Number(v.avg_rating).toFixed(1) : "No rating yet"}</p>
+
+<button onclick="viewProfile(${v.id})">View Profile</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("videographers").innerHTML=html;
+
+}
+
+/* SEARCH VIDEOGRAPHERS */
+
+function searchVideographers(){
+
+const location=document.getElementById("locationSearch").value.toLowerCase();
+const event=document.getElementById("eventFilter").value;
+const sort=document.getElementById("priceSort").value;
+const rating=document.getElementById("ratingFilter").value;
+
+let filtered=videographers.filter(v=>{
+const locationMatch = (v.location || "").toLowerCase().includes(location);
+const eventMatch = !event || (v.event_type || "").toLowerCase().includes(event.toLowerCase());
+let ratingMatch = true;
+
+if (rating) {
+const avgRating = v.avg_rating ? Number(v.avg_rating) : 0;
+ratingMatch = avgRating >= Number(rating);
+}
+
+return locationMatch && eventMatch && ratingMatch;
+});
+
+if(sort==="low") filtered.sort((a,b)=>a.price-b.price);
+if(sort==="high") filtered.sort((a,b)=>b.price-a.price);
+
+displayVideographers(filtered);
+
+}
+
+/* LOAD AVAILABLE DATES FOR VIDEOGRAPHER */
+
+function loadAvailableDates(videographerId){
+  console.log("Fetching availability for videographer:", videographerId);
+  fetch(`/videographerAvailability/${videographerId}`)
+    .then(res => res.json())
+    .then(data => {
+      console.log("Raw data from server:", data);
+      availableDates = data.map(item => {
+        const dateStr = item.available_date;
+        // Extract just the date part (YYYY-MM-DD) from timestamp
+        const dateOnly = dateStr.split('T')[0];
+        console.log("Processing date:", dateStr, "→ Extracted:", dateOnly);
+        return dateOnly;
+      });
+      console.log("Processed available dates array:", availableDates);
+      clientRenderCalendar();
+    })
+    .catch(error => {
+      console.log("Error loading available dates:", error);
+      availableDates = [];
+      clientRenderCalendar();
+    });
+}
+
+/* RENDER CLIENT CALENDAR */
+
+function clientRenderCalendar(){
+  const year = currentCalendarDate.getFullYear();
+  const month = currentCalendarDate.getMonth();
+  
+  // Update month/year display
+  const monthNames = ["January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
+  document.getElementById("clientCalendarMonthYear").textContent = `${monthNames[month]} ${year}`;
+  
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const prevLastDay = new Date(year, month, 0);
+  
+  const firstDayOfWeek = firstDay.getDay();
+  const lastDateOfMonth = lastDay.getDate();
+  const prevLastDateOfMonth = prevLastDay.getDate();
+  
+  let html = '';
+  
+  // Add weekday headers
+  const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  for(let i = 0; i < 7; i++){
+    html += `<div class="calendar-weekday" style="font-weight: bold; text-align: center; padding: 10px 5px; background: #37474f; color: white; border-radius: 4px; font-size: 11px;">${weekdays[i]}</div>`;
+  }
+  
+  // Add previous month's dates
+  for(let i = firstDayOfWeek; i > 0; i--){
+    html += `<div class="calendar-date other-month" style="color: #ccc; background: #f5f5f5; cursor: not-allowed; padding: 10px 5px; border: 2px solid #ddd; border-radius: 5px; text-align: center;">${prevLastDateOfMonth - i + 1}</div>`;
+  }
+  
+  // Add current month's dates
+  const today = new Date();
+  for(let date = 1; date <= lastDateOfMonth; date++){
+    const fullDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
+    const isAvailable = availableDates.includes(fullDate);
+    const isToday = today.getFullYear() === year && today.getMonth() === month && today.getDate() === date;
+    const isSelected = selectedDate === fullDate;
+    
+    console.log(`Date ${fullDate} - Available: ${isAvailable}, isAvailable flag: ${isAvailable}`);
+    
+    let styles = "padding: 10px 5px; border: 2px solid #ddd; border-radius: 5px; text-align: center; font-weight: 500; transition: all 0.2s ease; min-height: 35px; display: flex; align-items: center; justify-content: center; font-size: 13px;";
+    
+    if(isAvailable){
+      styles += " background: #4caf50; color: white; border-color: #2e7d32; font-weight: bold; box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3); cursor: pointer;";
+    } else {
+      styles += " background: #e0e0e0; color: #666; border-color: #bdbdbd; cursor: not-allowed; opacity: 0.7;";
+    }
+    
+    if(isToday) styles += " border: 2px solid #ff9800;";
+    if(isSelected) styles += " background: #2e7d32; color: white; border-color: #1b5e20; box-shadow: 0 0 10px rgba(46, 125, 50, 0.5);";
+    
+    const clickable = isAvailable ? `onclick="clientSelectDate('${fullDate}')"` : "";
+    html += `<div class="calendar-date" style="${styles}" ${clickable}>${date}</div>`;
+  }
+  
+  // Add next month's dates
+  const totalCells = 42 - (firstDayOfWeek + lastDateOfMonth);
+  for(let date = 1; date <= totalCells; date++){
+    html += `<div class="calendar-date other-month" style="color: #ccc; background: #f5f5f5; cursor: not-allowed; padding: 10px 5px; border: 2px solid #ddd; border-radius: 5px; text-align: center;">${date}</div>`;
+  }
+  
+  document.getElementById("clientAvailabilityCalendar").innerHTML = html;
+  
+  // Update available count
+  document.getElementById("clientAvailableCount").textContent = availableDates.length;
+}
+
+/* SELECT DATE FROM CLIENT CALENDAR */
+
+function clientSelectDate(dateStr){
+  selectedDate = dateStr;
+  document.getElementById("bookingDate").value = dateStr;
+  
+  // Show info message
+  const selectedDateObj = new Date(dateStr);
+  const displayDate = selectedDateObj.toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+  
+  clientRenderCalendar();
+}
+
+/* PREVIOUS MONTH */
+
+function clientPreviousMonth(){
+  currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+  clientRenderCalendar();
+}
+
+/* NEXT MONTH */
+
+function clientNextMonth(){
+  currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+  clientRenderCalendar();
+}
+
+/* OPEN BOOKING POPUP */
+
+function openBooking(id){
+
+selectedVideographer=id;
+selectedDate = null;
+currentCalendarDate = new Date();
+
+// Load available dates for this videographer
+loadAvailableDates(id);
+
+// Clear form
+document.getElementById("bookingEvent").value = "";
+document.getElementById("bookingStatus").style.display = "none";
+document.getElementById("confirmBtn").disabled = false;
+document.getElementById("confirmBtn").textContent = "Confirm Booking";
+
+document.getElementById("bookingModal").style.display="flex";
+
+}
+
+/* CLOSE BOOKING POPUP */
+
+function closeModal(){
+document.getElementById("bookingModal").style.display="none";
+document.getElementById("bookingStatus").style.display = "none";
+selectedDate = null;
+}
+
+/* CONFIRM BOOKING */
+
+function confirmBooking(){
+
+const date=document.getElementById("bookingDate").value;
+const event=document.getElementById("bookingEvent").value;
+const client_id=localStorage.getItem("userId");
+
+// Validation
+if(!date || !event){
+showBookingStatus("Please fill all fields", "error");
+return;
+}
+
+if(!client_id){
+showBookingStatus("User not logged in", "error");
+return;
+}
+
+// Disable button during submission
+const confirmBtn = document.getElementById("confirmBtn");
+confirmBtn.disabled = true;
+confirmBtn.textContent = "Booking...";
+
+fetch("/book",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+client_id:client_id,
+videographer_id:selectedVideographer,
+event:event,
+date:date
+})
+})
+.then(res=>res.json())
+.then(data=>{
+console.log("Booking response:",data);
+if(data.message){
+showBookingStatus("✓ Booking Successful!", "success");
+// Clear form
+document.getElementById("bookingDate").value = "";
+document.getElementById("bookingEvent").value = "";
+// Close modal after 2 seconds
+setTimeout(()=>{
+closeModal();
+location.reload();
+}, 2000);
+}
+else{
+showBookingStatus("Booking failed. Please try again.", "error");
+confirmBtn.disabled = false;
+confirmBtn.textContent = "Confirm Booking";
+}
+})
+.catch(err=>{
+console.error("Booking error:",err);
+showBookingStatus("Booking failed: " + err.message, "error");
+confirmBtn.disabled = false;
+confirmBtn.textContent = "Confirm Booking";
+});
+
+}
+
+function showBookingStatus(message, type){
+const statusEl = document.getElementById("bookingStatus");
+statusEl.textContent = message;
+statusEl.style.color = type === "success" ? "green" : "red";
+statusEl.style.display = "block";
+}
+
+/* NAVIGATION */
+
+function openProfile(){
+window.location="profile.html";
+}
+
+function openBookings(){
+window.location="bookings.html";
+}
+
+function showHome(){
+location.reload();
+}
+
+function logout(){
+localStorage.clear();
+window.location="login.html";
+}
+
+/* VIEW PROFILE */
+
+function viewProfile(videographerId){
+localStorage.setItem("selectedVideographerId", videographerId);
+window.location = "videographerProfile.html";
+}
+
+</script>
+
+</body>
+</html>

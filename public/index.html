@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>FrameCut</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: black;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* CAMERA IMAGE RIGHT SIDE */
+
+        .corner-image {
+            position: absolute;
+            right: 40px;
+            bottom: 40px;
+        }
+
+        .corner-image img {
+            width: 420px;
+            height: auto;
+        }
+
+        /* BIG FRAMECUT TITLE */
+
+        .title {
+            font-size: 110px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            animation: slideDown 2s ease;
+        }
+
+        /* TITLE ANIMATION */
+
+        @keyframes slideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-120px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* DESCRIPTION */
+
+        p {
+            font-size: 20px;
+            margin-top: 10px;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        /* BUTTON */
+
+        .start {
+            padding: 16px 40px;
+            font-size: 20px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.4s;
+            border-radius: 30px;
+        }
+
+        /* HOVER EFFECT */
+
+        .start:hover {
+            background: white;
+            color: black;
+            transform: scale(1.1);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CAMERA IMAGE -->
+
+    <div class="corner-image">
+        <img src="/images/camera.png" alt="camera">
+    </div>
+
+    <!-- BIG TITLE -->
+
+    <h1 class="title">FRAMECUT</h1>
+
+    <p>
+        Capture moments. Book professional videographers with ease.
+    </p>
+
+    <!-- BUTTON -->
+
+    <button class="start" onclick="window.location='login.html'">
+        🚀 Let's Get Started
+    </button>
+
+</body>
+
+</html>

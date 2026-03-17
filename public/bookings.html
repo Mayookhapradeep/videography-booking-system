@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Bookings</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:20px;
+}
+
+h2{
+text-align:center;
+}
+
+.card{
+background:white;
+padding:15px;
+margin:10px auto;
+border-radius:8px;
+box-shadow:0 0 5px rgba(0,0,0,0.1);
+max-width:400px;
+}
+
+.status{
+padding:8px 12px;
+border-radius:4px;
+font-weight:bold;
+margin-top:10px;
+text-align:center;
+}
+
+.status.Pending{
+background-color:#fff3cd;
+color:#856404;
+}
+
+.status.Approved{
+background-color:#d4edda;
+color:#155724;
+}
+
+.status.Rejected{
+background-color:#f8d7da;
+color:#721c24;
+}
+
+.status.Paid{
+background-color:#cce5ff;
+color:#004085;
+}
+
+.action-buttons{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.approve-btn{
+flex:1;
+padding:10px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.approve-btn:hover{
+background:#218838;
+}
+
+.reject-btn{
+flex:1;
+padding:10px;
+background:#dc3545;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.reject-btn:hover{
+background:#c82333;
+}
+.review-btn{
+display:block;
+margin:10px auto;
+padding:10px 20px;
+background:#17a2b8;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.review-btn:hover{
+background:#138496;
+}
+
+.review-modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+.review-modal-content{
+background:white;
+padding:30px;
+border-radius:10px;
+width:400px;
+max-height:90vh;
+overflow-y:auto;
+}
+
+.review-close{
+float:right;
+cursor:pointer;
+font-size:20px;
+}
+
+.rating-stars{
+display:flex;
+gap:10px;
+margin:20px 0;
+justify-content:center;
+}
+
+.star{
+font-size:30px;
+cursor:pointer;
+color:#ddd;
+transition:0.2s;
+}
+
+.star.active{
+color:#ffc107;
+}
+
+#reviewComment{
+width:100%;
+padding:10px;
+border:1px solid #ddd;
+border-radius:5px;
+font-family:Arial;
+resize:vertical;
+box-sizing:border-box;
+}
+
+.review-submit-btn{
+width:100%;
+padding:10px;
+background:#17a2b8;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+margin-top:15px;
+}
+
+.review-submit-btn:hover{
+background:#138496;
+}
+button{
+display:block;
+margin:20px auto;
+padding:10px 20px;
+background:#007bff;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Booking Requests</h2>
+
+<div id="bookingList">Loading bookings...</div>
+
+<button onclick="goBack()">Back</button>
+
+<!-- REVIEW MODAL -->
+<div class="review-modal" id="reviewModal">
+<div class="review-modal-content">
+<span class="review-close" onclick="closeReviewModal()">✖</span>
+<h3>Leave a Review</h3>
+<p id="videographerName" style="text-align:center;"></p>
+
+<label><b>Rating:</b></label>
+<div class="rating-stars" id="ratingStars">
+<span class="star" onclick="setRating(1)">★</span>
+<span class="star" onclick="setRating(2)">★</span>
+<span class="star" onclick="setRating(3)">★</span>
+<span class="star" onclick="setRating(4)">★</span>
+<span class="star" onclick="setRating(5)">★</span>
+</div>
+
+<label><b>Comment:</b></label>
+<textarea id="reviewComment" placeholder="Share your experience..." rows="5"></textarea>
+
+<button class="review-submit-btn" onclick="submitReview()">Submit Review</button>
+</div>
+</div>
+
+<script>
+
+/* GET LOGGED USER */
+
+const userId = localStorage.getItem("userId");
+const role = localStorage.getItem("role");
+
+console.log("userId:", userId, "role:", role);
+
+let url = "";
+
+/* DETERMINE WHICH API TO CALL */
+
+if(role === "client"){
+url = "/clientBookings/" + userId;
+document.querySelector("h2").innerText = "My Bookings";
+}
+else if(role === "videographer"){
+url = "/videographerBookings/" + userId;
+document.querySelector("h2").innerText = "Booking Requests";
+}
+else{
+document.getElementById("bookingList").innerHTML = "<p style='text-align:center; color:red;'>Invalid role. Please login again.</p>";
+}
+
+/* FETCH BOOKINGS */
+
+if(url){
+fetch(url)
+.then(res => {
+console.log("Response status:", res.status);
+return res.json();
+})
+.then(data => {
+console.log("Fetched bookings:", data);
+
+let html = "";
+
+if(!data || data.length === 0){
+html = "<p style='text-align:center;'>No bookings found</p>";
+}
+else{
+data.forEach(b => {
+console.log("Processing booking:", b);
+
+if(role === "client"){
+html += `
+<div class="card">
+<p><b>Videographer:</b> ${b.videographer || "Unknown"}</p>
+<p><b>Event:</b> ${b.event || "Not specified"}</p>
+<p><b>Date:</b> ${new Date(b.date).toLocaleDateString() || b.date}</p>
+<p><b>Amount:</b> ₹${b.price || "0"}</p>
+<div class="status ${b.status || 'Pending'}">${b.status || "Pending"}</div>
+`;
+
+if(b.status === "Approved"){
+html += `
+<button style="background:#28a745; margin:10px auto; padding:10px 20px; color:white; border:none; border-radius:5px; cursor:pointer; width:100%; font-weight:bold; display:block;" onclick="payBooking(${b.id})">Pay ₹${b.price || "0"}</button>
+`;
+}
+if(b.status === "Approved" || b.status === "Paid"){
+html += `
+<button class="review-btn" onclick="openReviewModal(${b.videographer_id}, '${b.videographer}')">Write Review</button>
+`;
+}
+
+html += `
+</div>
+`;
+}
+else if(role === "videographer"){
+html += `
+<div class="card">
+<p><b>Client:</b> ${b.name || "Unknown"}</p>
+<p><b>Event:</b> ${b.event || "Not specified"}</p>
+<p><b>Date:</b> ${new Date(b.date).toLocaleDateString() || b.date}</p>
+${b.status === "Paid" ? `<p><b>Amount Paid:</b> ₹${b.price || "0"}</p>` : ''}
+<div class="status ${b.status || 'Pending'}">${b.status || "Pending"}</div>
+`;
+
+if(b.status === "Pending"){
+html += `
+<div class="action-buttons">
+<button class="approve-btn" onclick="approveBooking(${b.id})">✓ Approve</button>
+<button class="reject-btn" onclick="rejectBooking(${b.id})">✕ Reject</button>
+</div>
+`;
+}
+
+html += `
+</div>
+`;
+}
+});
+}
+
+document.getElementById("bookingList").innerHTML = html;
+})
+.catch(err => {
+console.error("Fetch error:", err);
+document.getElementById("bookingList").innerHTML = "<p style='text-align:center; color:red;'>Error loading bookings: " + err.message + "</p>";
+});
+}
+
+/* BACK BUTTON */
+
+function goBack(){
+const role = localStorage.getItem("role");
+
+if(role === "client"){
+window.location = "client.html";
+}
+else if(role === "videographer"){
+window.location = "videographerDashboard.html";
+}
+else{
+window.location = "index.html";
+}
+}
+
+/* PAY BOOKING */
+
+function payBooking(bookingId){
+if(confirm("Proceed with payment for this booking?")){
+fetch(`/payBooking/${bookingId}`, {
+method: "PUT",
+headers: {
+"Content-Type": "application/json"
+}
+})
+.then(res => res.json())
+.then(data => {
+console.log("Payment response:", data);
+alert("Payment successful! The booking is now Paid.");
+location.reload();
+})
+.catch(err => {
+console.error("Error paying:", err);
+alert("Error processing payment");
+});
+}
+}
+
+/* APPROVE BOOKING */
+
+function approveBooking(bookingId){
+if(confirm("Approve this booking?")){
+fetch(`/approveBooking/${bookingId}`, {
+method: "PUT",
+headers: {
+"Content-Type": "application/json"
+}
+})
+.then(res => res.json())
+.then(data => {
+console.log("Approve response:", data);
+alert("Booking approved!");
+location.reload();
+})
+.catch(err => {
+console.error("Error approving:", err);
+alert("Error approving booking");
+});
+}
+}
+
+/* REJECT BOOKING */
+
+function rejectBooking(bookingId){
+if(confirm("Reject this booking?")){
+fetch(`/rejectBooking/${bookingId}`, {
+method: "PUT",
+headers: {
+"Content-Type": "application/json"
+}
+})
+.then(res => res.json())
+.then(data => {
+console.log("Reject response:", data);
+alert("Booking rejected!");
+location.reload();
+})
+.catch(err => {
+console.error("Error rejecting:", err);
+alert("Error rejecting booking");
+});
+}
+}
+
+/* REVIEW MODAL FUNCTIONS */
+
+let selectedVideographerId = null;
+let selectedRating = 0;
+
+function openReviewModal(videographerId, videographerName){
+selectedVideographerId = videographerId;
+selectedRating = 0;
+document.getElementById("videographerName").textContent = `Review for ${videographerName}`;
+document.getElementById("reviewComment").value = "";
+document.querySelectorAll("#ratingStars .star").forEach(s => s.classList.remove("active"));
+document.getElementById("reviewModal").style.display = "flex";
+}
+
+function closeReviewModal(){
+document.getElementById("reviewModal").style.display = "none";
+selectedVideographerId = null;
+selectedRating = 0;
+}
+
+function setRating(rating){
+selectedRating = rating;
+const stars = document.querySelectorAll("#ratingStars .star");
+stars.forEach((star, index) => {
+if(index < rating){
+star.classList.add("active");
+}
+else{
+star.classList.remove("active");
+}
+});
+}
+
+function submitReview(){
+if(!selectedRating){
+alert("Please select a rating");
+return;
+}
+
+const comment = document.getElementById("reviewComment").value;
+const clientId = localStorage.getItem("userId");
+
+console.log("Submitting review:", { videographerId: selectedVideographerId, clientId, rating: selectedRating, comment });
+
+fetch("/addReview", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+videographer_id: selectedVideographerId,
+client_id: clientId,
+rating: selectedRating,
+comment: comment
+})
+})
+.then(res => res.json())
+.then(data => {
+console.log("Review response:", data);
+alert("Review submitted successfully!");
+closeReviewModal();
+location.reload();
+})
+.catch(err => {
+console.error("Error submitting review:", err);
+alert("Error submitting review");
+});
+}
+
+</script>
+
+</body>
+</html>

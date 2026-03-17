@@ -1,0 +1,65 @@
+<h2>Add Your Profile</h2>
+
+<input type="text" id="name" placeholder="Name">
+
+<input type="text" id="location" placeholder="Location">
+
+<select id="event_type">
+<option>Birthday</option>
+<option>Marriage</option>
+<option>Reception</option>
+<option>Pre Wedding</option>
+<option>Others</option>
+</select>
+
+<input type="text" id="phone" placeholder="Phone">
+
+<input type="text" id="instagram" placeholder="Instagram">
+
+<input type="text" id="photo" placeholder="Photo URL">
+
+<button onclick="saveProfile()">Save Profile</button>
+<script>
+function saveProfile(){
+
+const name=document.getElementById("name").value;
+const location=document.getElementById("location").value;
+const event_type=document.getElementById("event_type").value;
+const phone=document.getElementById("phone").value;
+const instagram=document.getElementById("instagram").value;
+const photo=document.getElementById("photo").value;
+
+const email=localStorage.getItem("userEmail");
+
+fetch("/createProfile",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+name,
+location,
+event_type,
+phone,
+instagram,
+photo,
+email
+})
+
+})
+
+.then(res=>res.text())
+
+.then(data=>{
+
+alert("Profile created successfully");
+
+window.location="videographerDashboard.html";
+
+});
+
+}
+</script>

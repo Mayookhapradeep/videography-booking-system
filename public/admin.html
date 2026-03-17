@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Admin Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #000;
+      color: #fff;
+      height: auto;
+      overflow-y: auto;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #fff;
+    }
+
+    h2 {
+      color: #fff;
+    }
+
+    /* ADD FORM */
+
+    .add-form {
+      background: #111;
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 40px;
+      border: 1px solid #333;
+    }
+
+    .add-form input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      background: #000;
+      border: 1px solid #444;
+      color: #fff;
+      border-radius: 5px;
+    }
+
+    .add-form input::placeholder {
+      color: #aaa;
+    }
+
+    .add-form button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #fff;
+      color: #000;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .add-form button:hover {
+      background: #ddd;
+    }
+
+    /* TABLE */
+
+    .videographer-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .videographer-table th,
+    .videographer-table td {
+      border: 1px solid #333;
+      padding: 12px;
+    }
+
+    .videographer-table th {
+      background: #111;
+      color: #fff;
+    }
+
+    .videographer-table tr {
+      background: #000;
+    }
+
+    .videographer-table tr:hover {
+      background: #1a1a1a;
+    }
+
+    /* BUTTONS */
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-buttons button {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-view {
+      background: #fff;
+      color: #000;
+    }
+
+    .btn-view:hover {
+      background: #ddd;
+    }
+
+    .btn-delete {
+      background: #444;
+      color: #fff;
+    }
+
+    .btn-delete:hover {
+      background: #666;
+    }
+
+    .logout-btn {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background: #ddd;
+    }
+
+    /* PROFILE MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.75);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-content {
+      width: 100%;
+      max-width: 1000px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0d0d0d;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #222;
+      padding-bottom: 10px;
+    }
+
+    .close-btn {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #333;
+      background: #111;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid #333;
+      background: #111;
+      margin-left: 10px;
+    }
+
+    .section {
+      margin-top: 20px;
+      border-top: 1px solid #222;
+      padding-top: 15px;
+    }
+
+    .bookings-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .bookings-table th, .bookings-table td {
+      border: 1px solid #333;
+      padding: 10px;
+      font-size: 13px;
+      vertical-align: top;
+    }
+
+    .bookings-table th {
+      background: #111;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <h1>Admin Dashboard</h1>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="add-form">
+      <h2>Add New Videographer</h2>
+
+      <input type="text" id="name" placeholder="Videographer Name">
+      <input type="email" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Password">
+
+      <button onclick="addVideographer()">Add Videographer</button>
+    </div>
+
+    <div class="videographer-list">
+
+      <h2>Registered Videographers</h2>
+
+      <table class="videographer-table">
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Average Rating</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="videographerBody">
+          <tr>
+            <td colspan="5" style="text-align:center;">Loading videographers...</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal" id="profileModal" onclick="handleModalClick(event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 style="margin:0;" id="modalTitle">Videographer Profile</h2>
+          <div style="color:#bbb; font-size: 13px;" id="modalSubtitle"></div>
+        </div>
+        <button class="close-btn" onclick="closeProfileModal()">Close</button>
+      </div>
+
+      <div id="modalBody">
+        <div style="text-align:center; color:#bbb;">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    window.addEventListener("load", loadVideographers);
+
+    function loadVideographers() {
+
+      fetch("/adminVideographers")
+        .then(res => res.json())
+        .then(data => {
+
+          const tbody = document.getElementById("videographerBody");
+          tbody.innerHTML = "";
+
+          if (data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No videographers registered yet</td></tr>';
+            return;
+          }
+
+          data.forEach(v => {
+
+            const rating = v.avg_rating ? parseFloat(v.avg_rating).toFixed(1) : "N/A";
+            const status = String(v.approved) === "1" ? "Approved" : "Pending";
+            const approveBtn = String(v.approved) === "1"
+              ? ""
+              : `<button class="btn-view" onclick="approveVideographer(${v.user_id}, '${v.name}')">Approve</button>`;
+
+            const row = `
+<tr>
+<td>${v.id}</td>
+<td>${v.name}</td>
+<td>${v.email}</td>
+<td>${rating}</td>
+
+<td>
+<div class="action-buttons">
+
+${approveBtn}
+
+<button class="btn-view" onclick="viewVideographer(${v.id}, '${v.name}')">
+View Profile
+</button>
+
+<button class="btn-delete" onclick="deleteVideographer(${v.id}, '${v.name}')">
+Delete
+</button>
+
+</div>
+<div style="margin-top:6px; font-size:12px; color:${status === 'Approved' ? '#8aff8a' : '#ffd27a'};">
+Status: ${status}
+</div>
+</td>
+
+</tr>
+`;
+
+            tbody.innerHTML += row;
+
+          });
+
+        })
+        .catch(error => {
+          console.log("Error loading videographers:", error);
+          document.getElementById("videographerBody").innerHTML = '<tr><td colspan="5" style="text-align:center;color:red;">Error loading videographers</td></tr>';
+        });
+
+    }
+
+    function addVideographer() {
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (!name || !email || !password) {
+        alert("Please fill in all fields");
+        return;
+      }
+
+      fetch("/addVideographer", {
+
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          name,
+          email,
+          password
+        })
+
+      })
+        .then(res => res.json())
+        .then(data => {
+
+          alert(data.message);
+
+          document.getElementById("name").value = "";
+          document.getElementById("email").value = "";
+          document.getElementById("password").value = "";
+
+          loadVideographers();
+
+        })
+        .catch(error => {
+          console.log("Error:", error);
+          alert("Error adding videographer");
+        });
+
+    }
+
+    function viewVideographer(id, name) {
+      openProfileModal(id);
+
+    }
+
+    function deleteVideographer(id, name) {
+
+      if (confirm(`Are you sure you want to delete ${name}?`)) {
+
+        fetch(`/deleteVideographer/${id}`, {
+
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json"
+          }
+
+        })
+          .then(res => res.json())
+          .then(data => {
+
+            alert(data.message);
+            loadVideographers();
+
+          })
+          .catch(error => {
+            console.log("Error:", error);
+            alert("Error deleting videographer");
+          });
+
+      }
+
+    }
+
+    function approveVideographer(userId, name) {
+      if (!confirm(`Approve ${name}? They will be able to login after approval.`)) return;
+
+      fetch(`/approveVideographer/${userId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" }
+      })
+        .then(res => res.json())
+        .then(data => {
+          alert(data.message || "Approved");
+          loadVideographers();
+        })
+        .catch(() => alert("Error approving videographer"));
+    }
+
+    function logout() {
+
+      localStorage.clear();
+      window.location = "index.html";
+
+    }
+
+    /* PROFILE MODAL */
+    function openProfileModal(videographerId) {
+      const modal = document.getElementById("profileModal");
+      modal.classList.add("open");
+      document.getElementById("modalTitle").textContent = "Videographer Profile";
+      document.getElementById("modalSubtitle").textContent = "";
+      document.getElementById("modalBody").innerHTML = `<div style="text-align:center; color:#bbb;">Loading...</div>`;
+
+      fetch(`/adminVideographerDetails/${videographerId}`)
+        .then(res => res.json())
+        .then(v => {
+          if (v.message) {
+            document.getElementById("modalBody").innerHTML = `<div style="color:#ffb3b3;">${v.message}</div>`;
+            return;
+          }
+
+          const approved = String(v.approved) === "1";
+          const statusChip = approved
+            ? `<span class="chip" style="color:#8aff8a;">Approved</span>`
+            : `<span class="chip" style="color:#ffd27a;">Pending</span>`;
+
+          const rating = v.avg_rating ? Number(v.avg_rating).toFixed(1) : "N/A";
+          const bookingsCount = v.bookings_count ?? 0;
+
+          document.getElementById("modalTitle").innerHTML = `${v.name || "Unknown"} ${statusChip}`;
+          document.getElementById("modalSubtitle").textContent = `${v.email || ""}`;
+
+          const photo = v.photo ? v.photo : "";
+
+          const portfolioLinks = (v.portfolio_links || "")
+            .split(",")
+            .map(x => x.trim())
+            .filter(Boolean);
+
+          const portfolioHtml = portfolioLinks.length
+            ? `<ul style="margin:10px 0 0 0; padding-left: 18px;">
+                ${portfolioLinks.map(u => `<li><a href="${u}" target="_blank" style="color:#fff;">${u}</a></li>`).join("")}
+               </ul>`
+            : `<div style="color:#bbb; font-size: 13px;">No portfolio links</div>`;
+
+          const bookings = Array.isArray(v.bookings) ? v.bookings : [];
+          const bookingsRows = bookings.length
+            ? bookings.map(b => {
+                const pkg = b.package_name
+                  ? `${b.package_name}${b.package_price ? ` (₹${Number(b.package_price).toLocaleString()})` : ""}`
+                  : (b.event || "");
+                return `
+                  <tr>
+                    <td>${b.id}</td>
+                    <td>${b.client_name || "Unknown"}<br><span style="color:#bbb;">${b.client_email || ""}</span></td>
+                    <td>${pkg || "-"}</td>
+                    <td>${String(b.date || "").split("T")[0] || "-"}</td>
+                    <td>${b.status || "-"}</td>
+                  </tr>
+                `;
+              }).join("")
+            : `<tr><td colspan="5" style="text-align:center; color:#bbb;">No bookings yet</td></tr>`;
+
+          document.getElementById("modalBody").innerHTML = `
+            <div class="profile-grid">
+              <div>
+                <img class="profile-photo" src="${photo}" onerror="this.style.display='none';" />
+                <div style="margin-top: 12px; color:#bbb; font-size: 13px;">
+                  <div><b style="color:#fff;">Location:</b> ${v.location || "Not specified"}</div>
+                  <div><b style="color:#fff;">Specialization:</b> ${v.event_type || "Not specified"}</div>
+                  <div><b style="color:#fff;">Rate:</b> ₹${v.price || 0} ${v.rate_type ? `(${v.rate_type})` : ""}</div>
+                  <div><b style="color:#fff;">Instagram:</b> ${v.instagram || "-"}</div>
+                  <div><b style="color:#fff;">Phone:</b> ${v.phone || "-"}</div>
+                  <div><b style="color:#fff;">Avg Rating:</b> ${rating}</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="section" style="margin-top:0; border-top:none; padding-top:0;">
+                  <h3 style="margin:0 0 8px 0;">Portfolio</h3>
+                  ${portfolioHtml}
+                </div>
+
+                <div class="section">
+                  <h3 style="margin:0;">Bookings</h3>
+                  <div style="color:#bbb; margin-top:6px;">Total bookings: <b style="color:#fff;">${bookingsCount}</b> (showing latest ${Math.min(bookings.length, 50)})</div>
+                  <table class="bookings-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Client</th>
+                        <th>Package/Event</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${bookingsRows}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .catch(() => {
+          document.getElementById("modalBody").innerHTML = `<div style="color:#ffb3b3;">Error loading profile</div>`;
+        });
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.remove("open");
+    }
+
+    function handleModalClick(e) {
+      if (e.target && e.target.id === "profileModal") {
+        closeProfileModal();
+      }
+    }
+
+  </script>
+
+</body>
+
+</html>

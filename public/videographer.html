@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Bookings</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+margin:10px 0;
+border-radius:8px;
+box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Client Bookings</h2>
+
+<div id="bookingList"></div>
+
+<button onclick="goBack()">Back</button>
+
+<script>
+
+const videographerId = localStorage.getItem("userId");
+
+fetch("/videographerBookings/" + videographerId)
+
+.then(res => res.json())
+
+.then(data => {
+
+let html = "";
+
+if(data.length === 0){
+
+html = "<p>No bookings yet</p>";
+
+}
+
+else{
+
+data.forEach(b => {
+
+html += `
+
+<div class="card">
+
+<p><b>Client:</b> ${b.name}</p>
+<p><b>Event:</b> ${b.event}</p>
+<p><b>Date:</b> ${b.date}</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+document.getElementById("bookingList").innerHTML = html;
+
+});
+
+function goBack(){
+
+window.location = "videographerDashboard.html";
+
+}
+
+</script>
+
+</body>
+</html>

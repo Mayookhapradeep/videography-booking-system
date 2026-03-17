@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Edit Profile</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: black;
+      color: white;
+      margin: 0;
+      padding: 40px;
+    }
+
+    /* MAIN LAYOUT */
+
+    .main-container {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      align-items: flex-start;
+    }
+
+    /* FORM SECTION */
+
+    .profile-section {
+      background: #111;
+      padding: 30px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+
+    .profile-section h2 {
+      text-align: center;
+    }
+
+    /* PROFILE IMAGE */
+
+    #profilePhoto {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 20px auto;
+      border: 3px solid white;
+      object-fit: cover;
+      background: #222;
+    }
+
+    /* FORM ROW */
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .form-row label {
+      width: 100px;
+      font-size: 14px;
+    }
+
+    .form-row input,
+    .form-row select {
+      flex: 1;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #555;
+      background: #000;
+      color: white;
+    }
+
+    /* BUTTON */
+
+    button {
+      background: white;
+      color: black;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #ddd;
+    }
+
+    /* CALENDAR SECTION */
+
+    .availability-section {
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      width: 420px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    #availabilityCalendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    /* WEEKDAYS */
+
+    .calendar-weekday {
+      background: #222;
+      padding: 6px;
+      text-align: center;
+      font-size: 12px;
+      border-radius: 4px;
+    }
+
+    /* DATE */
+
+    .calendar-date {
+      padding: 8px;
+      border: 1px solid #444;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .calendar-date.available {
+      background: white;
+      color: black;
+      font-weight: bold;
+    }
+
+    .calendar-date.unavailable {
+      color: #777;
+    }
+
+    .calendar-date.other-month {
+      color: #444;
+    }
+
+    .calendar-date.today {
+      border: 2px solid white;
+    }
+
+    /* SUMMARY */
+
+    .availability-summary {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    /* PACKAGES + PASSWORD SECTIONS */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 420px;
+    }
+
+    .extra-section {
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .packages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .package-row {
+      display: grid;
+      grid-template-columns: 1fr 120px 70px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .package-row input {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #555;
+      background: #000;
+      color: white;
+    }
+
+    .btn-small {
+      padding: 8px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      border: none;
+      background: white;
+      color: black;
+      margin-top: 0;
+    }
+
+    .btn-danger {
+      background: #ff4d4d;
+      color: white;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="main-container">
+
+    <!-- LEFT FORM -->
+
+    <div class="profile-section">
+
+      <h2>Edit Profile</h2>
+
+      <img id="profilePhoto" src="" alt="Profile Photo">
+
+      <div class="form-row">
+        <label>Name :</label>
+        <input type="text" id="name">
+      </div>
+
+      <div class="form-row">
+        <label>Location :</label>
+        <input type="text" id="location">
+      </div>
+
+      <div class="form-row">
+        <label>Event :</label>
+        <select id="event_type">
+          <option value="">Select</option>
+          <option value="Wedding">Wedding</option>
+          <option value="Birthday">Birthday</option>
+          <option value="Corporate">Corporate</option>
+          <option value="Anniversary">Anniversary</option>
+          <option value="Engagement">Engagement</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Rate Type :</label>
+        <select id="rate_type">
+          <option value="">Select</option>
+          <option value="Per Day">Per Day</option>
+          <option value="Per Hour">Per Hour</option>
+          <option value="Per Event">Per Event</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Price :</label>
+        <input type="number" id="price">
+      </div>
+
+      <div class="form-row">
+        <label>Phone :</label>
+        <input type="text" id="phone">
+      </div>
+
+      <div class="form-row">
+        <label>Instagram :</label>
+        <input type="text" id="instagram">
+      </div>
+
+      <div class="form-row">
+        <label>Portfolio :</label>
+        <input type="text" id="portfolio_links" placeholder="Video URLs, separated by commas">
+      </div>
+
+      <div class="form-row">
+        <label>Photo :</label>
+        <input type="file" id="photo">
+      </div>
+
+      <button onclick="updateProfile()">Save Profile</button>
+      <br>
+      <button onclick="goBack()">Back</button>
+
+    </div>
+
+    <!-- RIGHT CALENDAR -->
+
+    <div class="side-stack">
+
+    <div class="availability-section">
+
+      <h3 style="text-align:center;">Manage Availability</h3>
+
+      <div class="availability-summary">
+        <p>Available Dates: <span id="availableCount">0</span></p>
+      </div>
+
+      <div class="calendar-header">
+        <button onclick="previousMonth()">←</button>
+        <h4 id="calendarMonthYear"></h4>
+        <button onclick="nextMonth()">→</button>
+      </div>
+
+      <div id="availabilityCalendar"></div>
+
+    </div>
+
+    <div class="extra-section">
+      <h3 style="text-align:center; margin-top: 0;">Packages (Event + Price)</h3>
+
+      <div class="package-row">
+        <input type="text" id="newPackageName" placeholder="Event name (e.g. Wedding)">
+        <input type="number" id="newPackagePrice" placeholder="Price">
+        <button class="btn-small" onclick="addPackage()">Add</button>
+      </div>
+
+      <div class="packages-list" id="packagesList"></div>
+    </div>
+
+    <div class="extra-section">
+      <h3 style="text-align:center; margin-top: 0;">Change Password</h3>
+
+      <div class="form-row">
+        <label style="width: 140px;">Current :</label>
+        <input type="password" id="currentPassword">
+      </div>
+
+      <div class="form-row">
+        <label style="width: 140px;">New :</label>
+        <input type="password" id="newPassword">
+      </div>
+
+      <div class="form-row">
+        <label style="width: 140px;">Confirm :</label>
+        <input type="password" id="confirmPassword">
+      </div>
+
+      <button onclick="changePassword()">Update Password</button>
+    </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const email = localStorage.getItem("userEmail");
+    let videographerId = null;
+
+    /* LOAD PROFILE */
+
+    if (!email) {
+      alert("Session expired. Please login again.");
+      window.location = "login.html";
+    }
+
+    fetch("/videographerProfile/" + encodeURIComponent(email))
+      .then(res => res.json())
+      .then(data => {
+
+        if (!data || Object.keys(data).length === 0) {
+          alert("Profile not found for this account.");
+          return;
+        }
+
+        document.getElementById("name").value = data.name || "";
+
+        if (data.name_locked == 1) {
+          document.getElementById("name").disabled = true;
+        }
+
+        document.getElementById("location").value = data.location || "";
+        document.getElementById("event_type").value = data.event_type || "";
+        document.getElementById("price").value = data.price || "";
+        document.getElementById("rate_type").value = data.rate_type || "";
+        document.getElementById("phone").value = data.phone || "";
+        document.getElementById("instagram").value = data.instagram || "";
+        document.getElementById("portfolio_links").value = data.portfolio_links || "";
+
+        if (data.photo) {
+          document.getElementById("profilePhoto").src = data.photo;
+        }
+
+        videographerId = data.id;
+        localStorage.setItem("videographerId", videographerId);
+
+        loadAvailableDates();
+        loadPackages();
+
+      })
+      .catch((err) => {
+        console.log("Error loading profile:", err);
+        alert("Failed to load profile data.");
+      });
+
+
+    /* CALENDAR VARIABLES */
+
+    let availableDates = [];
+    let currentCalendarDate = new Date();
+
+    /* LOAD AVAILABLE DATES */
+
+    function loadAvailableDates() {
+
+      const videographerId = localStorage.getItem("videographerId");
+
+      fetch(`/videographerAvailability/${videographerId}`)
+        .then(res => res.json())
+        .then(data => {
+
+          availableDates = data.map(item => item.available_date.split('T')[0]);
+
+          renderCalendar();
+
+        })
+        .catch(() => {
+          availableDates = [];
+          renderCalendar();
+        });
+
+    }
+
+
+    /* RENDER CALENDAR */
+
+    function renderCalendar() {
+
+      const year = currentCalendarDate.getFullYear();
+      const month = currentCalendarDate.getMonth();
+
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+      document.getElementById("calendarMonthYear").textContent = `${monthNames[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+
+      const firstDayOfWeek = firstDay.getDay();
+      const lastDateOfMonth = lastDay.getDate();
+
+      let html = '';
+
+      const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+      for (let i = 0; i < 7; i++) {
+        html += `<div class="calendar-weekday">${weekdays[i]}</div>`;
+      }
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        html += `<div class="calendar-date other-month"></div>`;
+      }
+
+      const today = new Date();
+
+      for (let date = 1; date <= lastDateOfMonth; date++) {
+
+        const fullDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
+
+        const isAvailable = availableDates.includes(fullDate);
+
+        const isToday = today.getFullYear() === year && today.getMonth() === month && today.getDate() === date;
+
+        let className = "calendar-date";
+
+        if (isAvailable) {
+          className += " available";
+        } else {
+          className += " unavailable";
+        }
+
+        if (isToday) className += " today";
+
+        html += `<div class="${className}" onclick="toggleDate('${fullDate}')">${date}</div>`;
+
+      }
+
+      document.getElementById("availabilityCalendar").innerHTML = html;
+
+      document.getElementById("availableCount").textContent = availableDates.length;
+
+    }
+
+
+    /* TOGGLE DATE */
+
+    function toggleDate(dateStr) {
+
+      const videographerId = localStorage.getItem("videographerId");
+
+      if (availableDates.includes(dateStr)) {
+
+        fetch(`/removeAvailableDate/${videographerId}/${dateStr}`, { method: "DELETE" })
+          .then(() => {
+            availableDates = availableDates.filter(d => d !== dateStr);
+            renderCalendar();
+          });
+
+      } else {
+
+        fetch("/addAvailableDate", {
+
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            videographer_id: videographerId,
+            available_date: dateStr
+          })
+
+        })
+          .then(() => {
+            availableDates.push(dateStr);
+            renderCalendar();
+          });
+
+      }
+
+    }
+
+
+    /* MONTH CHANGE */
+
+    function previousMonth() {
+      currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+      renderCalendar();
+    }
+
+    function nextMonth() {
+      currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+      renderCalendar();
+    }
+
+
+    /* PHOTO PREVIEW */
+
+    document.getElementById("photo").addEventListener("change", function () {
+
+      const file = this.files[0];
+
+      if (file) {
+        document.getElementById("profilePhoto").src = URL.createObjectURL(file);
+      }
+
+    });
+
+
+    /* UPDATE PROFILE */
+
+    async function updateProfile() {
+
+      const name = document.getElementById("name").value;
+      const location = document.getElementById("location").value;
+      const event_type = document.getElementById("event_type").value;
+      const price = document.getElementById("price").value;
+      const rate_type = document.getElementById("rate_type").value;
+      const phone = document.getElementById("phone").value;
+      const instagram = document.getElementById("instagram").value;
+      const portfolio_links = document.getElementById("portfolio_links").value;
+      const photoFile = document.getElementById("photo").files[0];
+
+      let uploadedPhotoPath = null;
+
+      if (photoFile) {
+        const photoForm = new FormData();
+        photoForm.append("photo", photoFile);
+        photoForm.append("email", email);
+
+        const uploadRes = await fetch("/uploadPhoto", {
+          method: "POST",
+          body: photoForm
+        });
+
+        const uploadData = await uploadRes.json();
+
+        if (!uploadRes.ok) {
+          alert(uploadData.message || "Photo upload failed");
+          return;
+        }
+
+        uploadedPhotoPath = uploadData.photo || null;
+      }
+
+      fetch("/editVideographer", {
+
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          location,
+          event_type,
+          price,
+          rate_type,
+          phone,
+          instagram,
+          portfolio_links,
+          photo: uploadedPhotoPath,
+          email
+        })
+
+      })
+        .then(res => res.json())
+        .then(data => {
+          alert(data.message || "Profile updated");
+        });
+
+    }
+
+    function goBack() {
+      window.location = "videographerDashboard.html";
+    }
+
+    /* PACKAGES CRUD */
+    function loadPackages() {
+      const videographerId = localStorage.getItem("videographerId");
+      if (!videographerId) return;
+
+      fetch(`/videographerPackages/${videographerId}`)
+        .then(res => res.json())
+        .then(items => {
+          const container = document.getElementById("packagesList");
+          container.innerHTML = "";
+
+          if (!items || items.length === 0) {
+            container.innerHTML = `<div style="color:#bbb; font-size: 13px;">No packages yet. Add one above.</div>`;
+            return;
+          }
+
+          items.forEach(p => {
+            const row = document.createElement("div");
+            row.className = "package-row";
+
+            const safeName = (p.package_name || "").replace(/"/g, "&quot;");
+            row.innerHTML = `
+              <input type="text" value="${safeName}" data-field="name">
+              <input type="number" value="${p.package_price}" data-field="price">
+              <button class="btn-small btn-danger" onclick="deletePackage(${p.id})">Delete</button>
+            `;
+
+            const inputs = row.querySelectorAll("input");
+            inputs.forEach(inp => {
+              inp.addEventListener("blur", () => savePackageRow(p.id, row));
+              inp.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  inp.blur();
+                }
+              });
+            });
+
+            container.appendChild(row);
+          });
+        });
+    }
+
+    function addPackage() {
+      const videographerId = localStorage.getItem("videographerId");
+      const name = (document.getElementById("newPackageName").value || "").trim();
+      const price = document.getElementById("newPackagePrice").value;
+
+      if (!videographerId) {
+        alert("Videographer not loaded yet.");
+        return;
+      }
+      if (!name || !price) {
+        alert("Please enter package name and price.");
+        return;
+      }
+
+      fetch("/videographerPackages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          videographer_id: videographerId,
+          package_name: name,
+          package_price: price
+        })
+      })
+        .then(res => res.json())
+        .then(() => {
+          document.getElementById("newPackageName").value = "";
+          document.getElementById("newPackagePrice").value = "";
+          loadPackages();
+        });
+    }
+
+    function savePackageRow(id, rowEl) {
+      const nameInput = rowEl.querySelector('input[data-field="name"]');
+      const priceInput = rowEl.querySelector('input[data-field="price"]');
+      const name = (nameInput.value || "").trim();
+      const price = priceInput.value;
+
+      if (!name || !price) return;
+
+      fetch(`/videographerPackages/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          package_name: name,
+          package_price: price
+        })
+      });
+    }
+
+    function deletePackage(id) {
+      fetch(`/videographerPackages/${id}`, { method: "DELETE" })
+        .then(() => loadPackages());
+    }
+
+    /* CHANGE PASSWORD */
+    function changePassword() {
+      const userId = localStorage.getItem("userId");
+      const current_password = document.getElementById("currentPassword").value;
+      const new_password = document.getElementById("newPassword").value;
+      const confirm = document.getElementById("confirmPassword").value;
+
+      if (!userId) {
+        alert("User not logged in.");
+        return;
+      }
+      if (!current_password || !new_password || !confirm) {
+        alert("Please fill all password fields.");
+        return;
+      }
+      if (new_password !== confirm) {
+        alert("New password and confirm password do not match.");
+        return;
+      }
+
+      fetch("/changePassword", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_id: userId,
+          current_password,
+          new_password
+        })
+      })
+        .then(res => res.json())
+        .then(data => {
+          alert(data.message || "Password updated");
+          document.getElementById("currentPassword").value = "";
+          document.getElementById("newPassword").value = "";
+          document.getElementById("confirmPassword").value = "";
+        });
+    }
+
+  </script>
+
+</body>
+
+</html>

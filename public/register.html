@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: black;
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* REGISTER BOX */
+
+        .register-box {
+            background: #111;
+            padding: 40px;
+            width: 320px;
+            border: 2px solid white;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        /* HEADING */
+
+        h2 {
+            margin-bottom: 25px;
+        }
+
+        /* INPUTS */
+
+        select,
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background: black;
+            border: 1px solid white;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        /* BUTTON */
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: black;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ccc;
+        }
+
+        /* LINK */
+
+        a {
+            color: white;
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="register-box">
+
+        <h2>Register</h2>
+
+        <select id="role">
+            <option value="client">Client</option>
+            <option value="videographer">Videographer</option>
+        </select>
+
+        <input type="text" id="name" placeholder="Name">
+
+        <input type="email" id="email" placeholder="Email">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="register()">Register</button>
+
+        <br><br>
+
+        <a href="login.html">Back to Login</a>
+
+    </div>
+
+    <script>
+
+        function register() {
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const role = document.getElementById("role").value;
+
+            fetch("/register", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({ name, email, password, role })
+
+            })
+
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message || "Registered");
+                    window.location = "login.html";
+                })
+                .catch(() => {
+                    alert("Registration failed");
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

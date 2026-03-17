@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Videographer Profile</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+margin:0;
+}
+
+.container{
+width:70%;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:40px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.profile{
+display:flex;
+flex-direction: column;
+align-items: center;
+gap:30px;
+}
+
+.profile img{
+width:250px;
+height:250px;
+border-radius:15px;
+object-fit:cover;
+box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+border: 4px solid white;
+display: block;
+}
+
+.details{
+flex:1;
+width: 100%;
+text-align: center;
+}
+
+.details h3 {
+	margin: 0 0 20px 0;
+	font-size: 28px;
+	color: #333;
+	font-weight: 600;
+}
+
+.details p {
+	margin: 12px 0;
+	font-size: 16px;
+	color: #555;
+	line-height: 1.8;
+}
+
+button{
+padding:14px 40px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+font-weight:600;
+transition: all 0.3s ease;
+min-width: 200px;
+box-shadow: 0 4px 12px rgba(40,167,69,0.3);
+margin-top: 20px;
+}
+
+button:hover{
+background:#218838;
+transform: translateY(-2px);
+box-shadow: 0 6px 16px rgba(40,167,69,0.4);
+}
+
+button:active {
+	transform: translateY(0);
+}
+
+/* Modal Styles */
+.modal {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0,0,0,0.5);
+	z-index: 1000;
+	justify-content: center;
+	align-items: center;
+}
+
+.modal.open {
+	display: flex;
+}
+
+.modal-content {
+	background: white;
+	padding: 30px;
+	border-radius: 10px;
+	width: 90%;
+	max-width: 700px;
+	max-height: 85vh;
+	overflow-y: auto;
+	box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+.modal-content h3 {
+	margin-top: 0;
+	color: #333;
+}
+
+.form-group {
+	margin-bottom: 20px;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: bold;
+	color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid #ddd;
+	border-radius: 5px;
+	font-size: 14px;
+	box-sizing: border-box;
+	font-family: Arial;
+}
+
+.form-group textarea {
+	resize: vertical;
+	min-height: 80px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+	outline: none;
+	border-color: #28a745;
+	box-shadow: 0 0 5px rgba(40,167,69,0.3);
+}
+
+.modal-buttons {
+	display: flex;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+.modal-buttons button {
+	flex: 1;
+	padding: 12px;
+	font-size: 16px;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+.btn-submit {
+	background: #28a745;
+	color: white;
+}
+
+.btn-submit:hover {
+	background: #218838;
+}
+
+.btn-cancel {
+	background: #6c757d;
+	color: white;
+}
+
+.btn-cancel:hover {
+	background: #5a6268;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Videographer Profile</h2>
+
+<div class="profile">
+
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%23e0e0e0' width='200' height='200'/%3E%3Ctext x='50%25' y='45%25' text-anchor='middle' font-size='14' fill='%23999' font-family='Arial'%3ELoading...%3C/text%3E%3Ctext x='50%25' y='60%25' text-anchor='middle' font-size='12' fill='%23bbb' font-family='Arial'%3EProfile Image%3C/text%3E%3C/svg%3E" id="profileImage" style="width: 200px; height: 200px; border-radius: 10px; object-fit: cover;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23ddd%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-size=%2216%22 font-family=%22Arial%22%3ENo Photo%3C/text%3E%3C/svg%3E'">
+
+<div class="details">
+
+<h3 id="name">Videographer Name</h3>
+
+<p><b>Experience:</b> <span id="experience">5 years</span></p>
+
+<p><b>Location:</b> <span id="location">Calicut</span></p>
+
+<p><b>Specialization (Event Type):</b> <span id="specialization">Not specified</span></p>
+
+<p><b>Price:</b> ₹<span id="price">15000</span> <span id="rateTypeLabel" style="font-size: 14px; color: #777;"></span></p>
+
+<p><b>Instagram:</b> <a id="instagramLink" href="#" target="_blank" style="color:#1565c0; text-decoration:none;">-</a></p>
+
+<div id="portfolioSection" style="margin-top: 25px; text-align: left; display:none;">
+  <h4 style="margin-bottom: 10px;">Portfolio</h4>
+  <div id="portfolioItems" style="display: flex; flex-direction: column; gap: 10px;"></div>
+</div>
+
+
+
+<br>
+
+<button onclick="openBookingModal()">Book Now</button>
+
+</div>
+</div>
+
+</div>
+
+<!-- Booking Modal -->
+<div id="bookingModal" class="modal">
+	<div class="modal-content">
+		<h3>Book Videographer</h3>
+		<form id="bookingForm" onsubmit="submitBooking(event)">
+			
+			<div class="form-group">
+				<label>Select Package:</label>
+				<div id="packageList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        <input type="hidden" id="selectedPackageName">
+        <input type="hidden" id="selectedPackagePrice">
+			</div>
+
+			<div class="form-group">
+				<label for="eventDate">Select Date (Click available dates in green below):</label>
+				
+				<div class="calendar-info" style="background: #e3f2fd; padding: 12px; border-radius: 5px; margin: 10px 0; color: #1565c0; font-size: 13px; text-align: center;">
+					✨ Click on available dates (green) to book
+				</div>
+
+				<div class="availability-summary" style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 15px; text-align: center;">
+					<p style="margin: 5px 0; color: #333; font-size: 14px;">📌 Available Dates: <span class="count" id="profileAvailableCount">0</span></p>
+					<p id="profileMonthYearDisplay" style="color: #666; font-size: 14px; margin: 10px 0 0 0;"></p>
+				</div>
+
+				<div class="calendar-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px;">
+					<button type="button" onclick="profilePreviousMonth()" style="background: #007bff; padding: 8px 12px; font-size: 13px; border: none; border-radius: 5px; cursor: pointer; color: white;">← Previous</button>
+					<h4 id="profileCalendarMonthYear" style="margin: 0; flex: 1; text-align: center; color: #333; font-size: 16px;"></h4>
+					<button type="button" onclick="profileNextMonth()" style="background: #007bff; padding: 8px 12px; font-size: 13px; border: none; border-radius: 5px; cursor: pointer; color: white;">Next →</button>
+				</div>
+
+				<div id="profileAvailabilityCalendar" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 15px;"></div>
+
+				<input type="date" id="eventDate" required style="display: none;">
+			</div>
+
+			<div class="form-group">
+				<label for="locationSelect">Select Location:</label>
+				<select id="locationSelect" required>
+					<option value="">-- Select Location --</option>
+					<option value="Calicut">Calicut</option>
+					<option value="Kochi">Kochi</option>
+					<option value="Trivandrum">Trivandrum</option>
+					<option value="Kannur">Kannur</option>
+					<option value="Thrissur">Thrissur</option>
+					<option value="Other">Other</option>
+				</select>
+			</div>
+
+			<div class="form-group">
+				<label for="place">Select Place/Venue:</label>
+				<input type="text" id="place" placeholder="Enter venue name or address" required>
+			</div>
+
+			<div class="form-group">
+				<label for="additionalInfo">Additional Information:</label>
+				<textarea id="additionalInfo" placeholder="Add any special requirements or additional details..."></textarea>
+			</div>
+
+			<div class="modal-buttons">
+				<button type="submit" class="btn-submit">Book Now</button>
+				<button type="button" class="btn-cancel" onclick="closeBookingModal()">Cancel</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script>
+
+// Get videographer ID from localStorage (set by client.html viewProfile function)
+let videographerId = localStorage.getItem('selectedVideographerId');
+let profileAvailableDates = [];
+let profileCalendarDate = new Date();
+let profileSelectedDate = null;
+let profilePackages = [];
+
+// If not in localStorage, try URL parameter
+if (!videographerId) {
+	const urlParams = new URLSearchParams(window.location.search);
+	videographerId = urlParams.get('id');
+}
+
+console.log('Videographer ID:', videographerId);
+
+// Load videographer details
+if (videographerId) {
+	fetch(`/videographerDetails/${videographerId}`)
+		.then(res => res.json())
+		.then(data => {
+			console.log('Videographer details:', data);
+			if (data && data.id) {
+				// Set name
+				document.getElementById('name').textContent = data.name || 'Unknown';
+				
+				// Set experience
+				document.getElementById('experience').textContent = (data.experience || '5') + ' years';
+				
+				// Set location
+				document.getElementById('location').textContent = data.location || 'Not specified';
+
+				// Set specialization (event_type)
+				document.getElementById('specialization').textContent = data.event_type || 'Not specified';
+
+				// Set price
+				document.getElementById('price').textContent = data.price || '0';
+        
+        // Set rate type
+        const rateLabel = document.getElementById('rateTypeLabel');
+        if (data.rate_type) {
+          rateLabel.textContent = `(${data.rate_type})`;
+        } else {
+          rateLabel.textContent = '';
+        }
+
+        // Instagram link (clickable)
+        const ig = (data.instagram || '').trim();
+        const igEl = document.getElementById('instagramLink');
+        if (ig) {
+          const href = ig.startsWith('http://') || ig.startsWith('https://') ? ig : `https://${ig}`;
+          igEl.href = href;
+          igEl.textContent = ig;
+        } else {
+          igEl.href = '#';
+          igEl.textContent = '-';
+        }
+        
+        // Render portfolio videos (URLs separated by commas)
+        const portfolioSection = document.getElementById('portfolioSection');
+        const portfolioContainer = document.getElementById('portfolioItems');
+        portfolioContainer.innerHTML = '';
+        if (data.portfolio_links) {
+          const raw = data.portfolio_links;
+          const items = raw
+            .split(',')
+            .map(x => x.trim())
+            .filter(x => x.length > 0);
+          
+          if (items.length > 0) {
+            portfolioSection.style.display = 'block';
+          }
+          
+          items.forEach((url, index) => {
+            const isYouTube = url.includes('youtube.com') || url.includes('youtu.be');
+            const wrapper = document.createElement('div');
+            wrapper.style.border = '1px solid #ddd';
+            wrapper.style.borderRadius = '8px';
+            wrapper.style.padding = '10px';
+            wrapper.style.background = '#fafafa';
+            
+            if (isYouTube) {
+              // Try to extract video id for embed
+              let videoId = null;
+              try {
+                if (url.includes('watch?v=')) {
+                  const u = new URL(url);
+                  videoId = u.searchParams.get('v');
+                } else if (url.includes('youtu.be/')) {
+                  videoId = url.split('youtu.be/')[1].split(/[?&]/)[0];
+                }
+              } catch (e) {
+                videoId = null;
+              }
+              
+              if (videoId) {
+                const iframe = document.createElement('iframe');
+                iframe.width = '100%';
+                iframe.height = '220';
+                iframe.src = `https://www.youtube.com/embed/${videoId}`;
+                iframe.frameBorder = '0';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.allowFullscreen = true;
+                wrapper.appendChild(iframe);
+              } else {
+                const a = document.createElement('a');
+                a.href = url;
+                a.target = '_blank';
+                a.textContent = url;
+                wrapper.appendChild(a);
+              }
+            } else {
+              const a = document.createElement('a');
+              a.href = url;
+              a.target = '_blank';
+              a.textContent = url;
+              wrapper.appendChild(a);
+            }
+            
+            portfolioContainer.appendChild(wrapper);
+          });
+        } else {
+          portfolioSection.style.display = 'none';
+        }
+				
+				// Load photo/image
+				const photoImg = document.getElementById('profileImage');
+				if (data.photo) {
+					console.log('Setting photo from database:', data.photo);
+					photoImg.src = data.photo;
+					photoImg.onerror = function() {
+						console.warn('Photo failed to load:', data.photo);
+						// Keep the current placeholder
+					};
+				} else {
+					console.log('No photo in database for videographer');
+					// Keep showing the placeholder
+				}
+			}
+		})
+		.catch(err => {
+			console.error('Error loading videographer details:', err);
+		});
+}
+
+function openBookingModal() {
+	if (!videographerId) {
+		alert('Error: Videographer information not found. Please go back and try again.');
+		return;
+	}
+	document.getElementById('bookingModal').classList.add('open');
+	
+	// Reset calendar
+	profileCalendarDate = new Date();
+	profileSelectedDate = null;
+	
+	// Load available dates for this videographer
+	console.log("Fetching availability for videographer:", videographerId);
+	fetch(`/videographerAvailability/${videographerId}`)
+		.then(res => res.json())
+		.then(data => {
+			console.log("Raw data from server:", data);
+			profileAvailableDates = data.map(item => {
+				const dateStr = item.available_date;
+				// Extract just the date part (YYYY-MM-DD) from timestamp
+				const dateOnly = dateStr.split('T')[0];
+				console.log("Processing date:", dateStr, "→ Extracted:", dateOnly);
+				return dateOnly;
+			});
+			console.log("=== FINAL ARRAY ===");
+			console.log("Processed available dates:", profileAvailableDates);
+			profileAvailableDates.forEach((d, i) => {
+				console.log(`  [${i}]: "${d}"`);
+			});
+			profileRenderCalendar();
+		})
+		.catch(error => {
+			console.log("Error loading available dates:", error);
+			profileAvailableDates = [];
+			profileRenderCalendar();
+		});
+}
+
+function loadPackagesForProfile() {
+  if (!videographerId) return;
+
+  fetch(`/videographerPackages/${videographerId}`)
+    .then(res => res.json())
+    .then(items => {
+      profilePackages = Array.isArray(items) ? items : [];
+      renderPackageList();
+    })
+    .catch(() => {
+      profilePackages = [];
+      renderPackageList();
+    });
+}
+
+function renderPackageList() {
+  const container = document.getElementById('packageList');
+  container.innerHTML = '';
+
+  if (!profilePackages || profilePackages.length === 0) {
+    container.innerHTML = `<div style="color:#666; font-size: 13px;">No packages added by videographer.</div>`;
+    return;
+  }
+
+  profilePackages.forEach((p, idx) => {
+    const row = document.createElement('label');
+    row.style.display = 'flex';
+    row.style.justifyContent = 'space-between';
+    row.style.alignItems = 'center';
+    row.style.border = '1px solid #ddd';
+    row.style.borderRadius = '8px';
+    row.style.padding = '10px 12px';
+    row.style.cursor = 'pointer';
+    row.style.gap = '10px';
+
+    row.innerHTML = `
+      <div style="display:flex; flex-direction:column;">
+        <span style="font-weight:700; color:#333;">${p.package_name}</span>
+        <span style="font-size:12px; color:#666;">₹${Number(p.package_price).toLocaleString()}</span>
+      </div>
+      <input type="radio" name="packageRadio" value="${p.id}" style="transform: scale(1.2);">
+    `;
+
+    const radio = row.querySelector('input[type="radio"]');
+    radio.addEventListener('change', () => {
+      document.getElementById('selectedPackageName').value = p.package_name;
+      document.getElementById('selectedPackagePrice').value = p.package_price;
+    });
+
+    if (idx === 0) {
+      radio.checked = true;
+      document.getElementById('selectedPackageName').value = p.package_name;
+      document.getElementById('selectedPackagePrice').value = p.package_price;
+    }
+
+    container.appendChild(row);
+  });
+}
+
+/* RENDER PROFILE CALENDAR */
+
+function profileRenderCalendar(){
+  const year = profileCalendarDate.getFullYear();
+  const month = profileCalendarDate.getMonth();
+  
+  // Update month/year display
+  const monthNames = ["January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
+  document.getElementById("profileCalendarMonthYear").textContent = `${monthNames[month]} ${year}`;
+  
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const prevLastDay = new Date(year, month, 0);
+  
+  const firstDayOfWeek = firstDay.getDay();
+  const lastDateOfMonth = lastDay.getDate();
+  const prevLastDateOfMonth = prevLastDay.getDate();
+  
+  let html = '';
+  
+  // Add weekday headers
+  const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  for(let i = 0; i < 7; i++){
+    html += `<div class="calendar-weekday" style="font-weight: bold; text-align: center; padding: 10px 5px; background: #37474f; color: white; border-radius: 4px; font-size: 11px;">${weekdays[i]}</div>`;
+  }
+  
+  // Add previous month's dates
+  for(let i = firstDayOfWeek; i > 0; i--){
+    html += `<div class="calendar-date other-month" style="color: #ccc; background: #f5f5f5; cursor: not-allowed; opacity: 0.7;">${prevLastDateOfMonth - i + 1}</div>`;
+  }
+  
+  // Add current month's dates
+  const today = new Date();
+  for(let date = 1; date <= lastDateOfMonth; date++){
+    const fullDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
+    const isAvailable = profileAvailableDates.includes(fullDate);
+    const isToday = today.getFullYear() === year && today.getMonth() === month && today.getDate() === date;
+    const isSelected = profileSelectedDate === fullDate;
+    
+    if(date === 1 || date === 15 || date === 20) {
+      console.log(`Profile - Date ${fullDate}:`, {
+        dateToCheck: fullDate,
+        isAvailable: isAvailable,
+        arrayLength: profileAvailableDates.length,
+        arrayContents: profileAvailableDates
+      });
+    }
+    
+    let className = "calendar-date";
+    let styles = "padding: 10px 5px; border: 2px solid #ddd; border-radius: 5px; text-align: center; font-weight: 500; transition: all 0.2s ease; min-height: 35px; display: flex; align-items: center; justify-content: center; font-size: 13px;";
+    
+    if(isAvailable){
+      className += " available";
+      styles += " background: #4caf50; color: white; border-color: #2e7d32; font-weight: bold; box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3); cursor: pointer;";
+    } else {
+      className += " unavailable";
+      styles += " background: #e0e0e0; color: #666; border-color: #bdbdbd; cursor: not-allowed; opacity: 0.7;";
+    }
+    
+    if(isToday) styles += " border: 2px solid #ff9800;";
+    if(isSelected) styles += " background: #2e7d32; color: white; border-color: #1b5e20; box-shadow: 0 0 10px rgba(46, 125, 50, 0.5);";
+    
+    const clickable = isAvailable ? `onclick="profileSelectDate('${fullDate}')"` : "";
+    html += `<div class="${className}" style="${styles}" ${clickable}>${date}</div>`;
+  }
+  
+  // Add next month's dates
+  const totalCells = 42 - (firstDayOfWeek + lastDateOfMonth);
+  for(let date = 1; date <= totalCells; date++){
+    html += `<div class="calendar-date other-month" style="color: #ccc; background: #f5f5f5; cursor: not-allowed; opacity: 0.7;">${date}</div>`;
+  }
+  
+  document.getElementById("profileAvailabilityCalendar").innerHTML = html;
+  
+  // Update available count
+  document.getElementById("profileAvailableCount").textContent = profileAvailableDates.length;
+}
+
+/* SELECT DATE FROM PROFILE CALENDAR */
+
+function profileSelectDate(dateStr){
+  profileSelectedDate = dateStr;
+  document.getElementById("eventDate").value = dateStr;
+  profileRenderCalendar();
+}
+
+/* PREVIOUS MONTH */
+
+function profilePreviousMonth(){
+  profileCalendarDate.setMonth(profileCalendarDate.getMonth() - 1);
+  profileRenderCalendar();
+}
+
+/* NEXT MONTH */
+
+function profileNextMonth(){
+  profileCalendarDate.setMonth(profileCalendarDate.getMonth() + 1);
+  profileRenderCalendar();
+}
+
+function closeBookingModal() {
+	document.getElementById('bookingModal').classList.remove('open');
+	document.getElementById('bookingForm').reset();
+}
+
+function submitBooking(event) {
+	event.preventDefault();
+	
+	// Get the videographer ID
+	const clientId = localStorage.getItem('userId');
+	const selectedDate = document.getElementById('eventDate').value;
+
+	if (!videographerId) {
+		alert('Error: Videographer ID not found. Please go back and try again.');
+		return;
+	}
+
+	if (!clientId) {
+		alert('Please login first to book a videographer.');
+		window.location = 'login.html';
+		return;
+	}
+
+	// Check if date is available
+	fetch(`/checkAvailability/${videographerId}/${selectedDate}`)
+		.then(res => res.json())
+		.then(availabilityCheck => {
+			if (!availabilityCheck.available) {
+				alert('⚠️ This date is not available. Please select another date from the available slots.');
+				return;
+			}
+
+			const bookingData = {
+				client_id: clientId,
+				videographer_id: videographerId,
+        event: document.getElementById('selectedPackageName').value || 'Package',
+				date: selectedDate,
+				location: document.getElementById('locationSelect').value,
+				place: document.getElementById('place').value,
+				additionalInfo: document.getElementById('additionalInfo').value,
+        package_name: document.getElementById('selectedPackageName').value,
+        package_price: document.getElementById('selectedPackagePrice').value
+			};
+
+			console.log('Sending Booking Data:', bookingData);
+			
+			// Send booking data to server
+			fetch('/book', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(bookingData)
+			})
+			.then(res => res.json())
+			.then(data => {
+				console.log('Server response:', data);
+				alert('Booking request submitted successfully!\nEvent: ' + bookingData.event + '\nDate: ' + bookingData.date + '\nLocation: ' + bookingData.location);
+				closeBookingModal();
+				// Optionally redirect to client bookings page
+				setTimeout(() => {
+					window.location = 'bookings.html';
+				}, 1000);
+			})
+			.catch(err => {
+				console.error('Error submitting booking:', err);
+				alert('Error submitting booking. Please try again.');
+			});
+		})
+		.catch(err => {
+			console.error('Error checking availability:', err);
+			alert('Error checking availability. Please try again.');
+		});
+}
+
+// Close modal when clicking outside of it
+document.addEventListener('DOMContentLoaded', function() {
+	const modal = document.getElementById('bookingModal');
+	modal.addEventListener('click', function(event) {
+		if (event.target === modal) {
+			closeBookingModal();
+		}
+	});
+});
+
+// Load packages as soon as page loads
+loadPackagesForProfile();
+
+</script>
+
+</body>
+</html>

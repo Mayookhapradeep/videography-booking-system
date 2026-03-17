@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Profile</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+text-align:center;
+}
+
+.card{
+background:white;
+width:350px;
+margin:80px auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+}
+
+button{
+margin-top:20px;
+padding:10px 15px;
+border:none;
+background:#007bff;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>My Profile</h2>
+
+<p><b>Name:</b> <span id="name"></span></p>
+
+<p><b>Email:</b> <span id="email"></span></p>
+
+<hr style="margin: 20px 0; border: 0; border-top: 1px solid #ddd;">
+
+<h3 style="margin: 0 0 10px 0;">Change Password</h3>
+
+<div style="text-align:left;">
+  <p style="margin: 10px 0;"><b>Current:</b><br><input type="password" id="currentPassword" style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;"></p>
+  <p style="margin: 10px 0;"><b>New:</b><br><input type="password" id="newPassword" style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;"></p>
+  <p style="margin: 10px 0;"><b>Confirm:</b><br><input type="password" id="confirmPassword" style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;"></p>
+  <button onclick="changePassword()">Update Password</button>
+</div>
+
+<button onclick="goBack()">Back</button>
+
+</div>
+
+<script>
+
+const name = localStorage.getItem("userName");
+const email = localStorage.getItem("userEmail");
+const userId = localStorage.getItem("userId");
+
+document.getElementById("name").innerText = name;
+document.getElementById("email").innerText = email;
+
+function goBack(){
+
+window.location="client.html";
+
+}
+
+function changePassword(){
+  const current_password = document.getElementById("currentPassword").value;
+  const new_password = document.getElementById("newPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if(!userId){
+    alert("User not logged in");
+    return;
+  }
+  if(!current_password || !new_password || !confirm){
+    alert("Please fill all password fields");
+    return;
+  }
+  if(new_password !== confirm){
+    alert("New password and confirm password do not match");
+    return;
+  }
+
+  fetch("/changePassword",{
+    method:"PUT",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({
+      user_id: userId,
+      current_password,
+      new_password
+    })
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    alert(data.message || "Password updated");
+    document.getElementById("currentPassword").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+  });
+}
+
+</script>
+
+</body>
+</html>

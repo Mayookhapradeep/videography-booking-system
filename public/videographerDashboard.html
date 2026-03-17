@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Videographer Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f6f9;
+}
+
+.header{
+background:#111;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:80px;
+}
+
+.card{
+background:white;
+width:220px;
+padding:30px;
+text-align:center;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.icon{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.logout{
+position:absolute;
+top:15px;
+right:20px;
+background:red;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2 id="welcomeText">Welcome</h2>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+
+<div class="container">
+
+<div class="card" onclick="openProfile()">
+
+<div class="icon">👤</div>
+
+<h3>Edit Profile</h3>
+
+<p>Update your profile details</p>
+
+</div>
+
+
+<div class="card" onclick="openBookings()">
+
+<div class="icon">📅</div>
+
+<h3>My Bookings</h3>
+
+<p>See who booked you</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* SHOW NAME */
+
+const name = localStorage.getItem("userName");
+
+document.getElementById("welcomeText").innerText="Welcome "+name+" 👋";
+
+
+function openProfile(){
+
+window.location="editprofile.html";
+
+}
+
+
+function openBookings(){
+
+window.location="bookings.html";
+
+}
+
+
+function logout(){
+
+localStorage.clear();
+
+window.location="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>FrameCut Login</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+height:100vh;
+display:flex;
+background:black;
+color:white;
+}
+
+/* MAIN LAYOUT */
+
+.container{
+display:flex;
+width:100%;
+}
+
+/* LEFT GREY SECTION */
+
+.left{
+width:35%;
+background:#111;
+padding:60px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.left h1{
+font-size:40px;
+margin-bottom:20px;
+}
+
+.quote{
+font-size:18px;
+line-height:1.6;
+color:#ccc;
+max-width:320px;
+}
+
+/* RIGHT BLACK SECTION */
+
+.right{
+width:65%;
+display:flex;
+align-items:center;
+gap:120px;
+padding-left:80px;
+}
+
+/* LOGIN FORM */
+
+.login-box{
+display:flex;
+flex-direction:column;
+}
+
+.login-box h2{
+margin-bottom:25px;
+}
+
+label{
+margin-bottom:5px;
+}
+
+select,
+input{
+width:280px;
+padding:12px;
+margin-bottom:18px;
+background:black;
+border:1px solid white;
+color:white;
+}
+
+button{
+width:280px;
+padding:12px;
+background:white;
+color:black;
+border:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#ddd;
+}
+
+a{
+color:white;
+}
+
+/* CAMERA IMAGE */
+
+.camera img{
+width:380px;
+height:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+
+<div class="left">
+
+<h1>FrameCut</h1>
+
+<p class="quote">
+"Capturing moments, creating memories.
+Find the perfect videographer to turn your special events into timeless stories."
+</p>
+
+</div>
+
+
+<!-- RIGHT SIDE -->
+
+<div class="right">
+
+<div class="login-box">
+
+<h2>Login</h2>
+
+<label>Select Role</label>
+
+<select id="roleSelect">
+<option value="admin">Admin</option>
+<option value="client">Client</option>
+<option value="videographer">Videographer</option>
+</select>
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<br>
+
+<p>New User?</p>
+<a href="register.html">Register Here</a>
+
+</div>
+
+<div class="camera">
+<img src="/images/cameraa.png" alt="camera">
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+const role=document.getElementById("roleSelect").value;
+
+fetch("/login",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({email,password})
+})
+
+.then(res=>res.json())
+
+.then(data=>{
+
+if(data.role==="none"){
+alert("Invalid email or password");
+return;
+}
+
+if(data.role==="pending"){
+alert("Your videographer account is pending admin approval.");
+return;
+}
+
+if(data.role!==role){
+alert("Wrong role selected");
+return;
+}
+
+localStorage.setItem("userId",data.id);
+localStorage.setItem("role",data.role);
+localStorage.setItem("userName",data.name);
+localStorage.setItem("userEmail",data.email);
+
+if(data.role==="client"){
+window.location="client.html";
+}
+
+if(data.role==="admin"){
+window.location="admin.html";
+}
+
+if(data.role==="videographer"){
+window.location="videographerDashboard.html";
+}
+
+})
+
+.catch(error=>{
+console.log("Login error:",error);
+alert("Server error");
+});
+
+}
+
+</script>
+
+</body>
+</html>
